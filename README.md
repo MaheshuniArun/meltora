@@ -1,46 +1,48 @@
-# Astro Starter Kit: Basics
+# Meltora Treats
 
-```sh
-npm create astro@latest -- --template basics
-```
+Astro website for Meltora Treats, a homemade dessert brand in Dammaiguda, Hyderabad.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Admin Login
 
-## 🚀 Project Structure
+Admin dashboard: `/admin/`
 
-Inside of your Astro project, you'll see the following folders and files:
+Demo credentials:
 
 ```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+Email: admin@meltora.com
+Password: 
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Commands
 
-## 🧞 Commands
+| Command | Action |
+| :-- | :-- |
+| `npm install` | Install dependencies |
+| `npm run dev` | Start local development server |
+| `npm run build` | Build production files to `dist/` |
+| `npm run preview` | Preview the production build locally |
 
-All commands are run from the root of the project, from a terminal:
+For this workspace, start the dev server in background mode with:
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+```sh
+npm run astro -- dev --background
+```
 
-## 👀 Want to learn more?
+Manage it with:
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+```sh
+npm run astro -- dev status
+npm run astro -- dev logs
+npm run astro -- dev stop
+```
+
+## Firebase Hosting
+
+Production output is generated in `dist/` and deployed with Firebase Hosting.
+
+```sh
+npm run build
+firebase deploy --only hosting --project meltoratreat
+```
+
+Live site: https://meltoratreat.web.app

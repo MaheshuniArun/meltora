@@ -1,0 +1,39 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { site, whatsappUrl } from '../../data/site';
+---
+
+<Layout title="About Meltora Treats | Home Bakery in Hyderabad" path="/about/">
+  <section class="section">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">About Meltora Treats</p>
+        <h1>Homemade desserts with a premium, chocolate-rich feel.</h1>
+        <p class="lead">Meltora Treats is a Hyderabad-based home bakery focused on fresh, homemade desserts that feel rich, comforting, and celebration-ready.</p>
+      </div>
+      <figure class="hero-image">
+        <img src="/images/brownie-box.png" alt="Meltora Treats brownie box" width="1000" height="1000" />
+      </figure>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container split">
+      <div class="panel">
+        <h2>Fresh treats for gifting and celebrations.</h2>
+        <p>From brownies and cakes to cookies and kunafa treats, every product is presented as handcrafted, celebration-ready, and perfect for gifting.</p>
+      </div>
+      <ul class="feature-list">
+        <li>Homemade desserts prepared fresh.</li>
+        <li>Brownies, cakes, cookies, and kunafa specials.</li>
+        <li>Great for birthdays, gifting, and sweet cravings.</li>
+        <li>DM or WhatsApp ordering from {site.location}.</li>
+      </ul>
+    </div>
+  </section>
+  <section class="section cta-band">
+    <div class="container split">
+      <h2>Where every bite melts in mouth.</h2>
+      <a class="btn btn-primary" href={whatsappUrl}>Order on WhatsApp</a>
+    </div>
+  </section>
+</Layout>

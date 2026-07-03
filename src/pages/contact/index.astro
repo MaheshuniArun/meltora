@@ -1,0 +1,45 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { site, whatsappUrl } from '../../data/site';
+---
+
+<Layout title="Contact Meltora Treats | Dammaiguda, Hyderabad" path="/contact/">
+  <section class="section">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h1>Meltora | Hyderabad | Dammaiguda</h1>
+        <p class="lead">DM for orders, custom dessert boxes, birthday treats, brownie boxes, cookies, and kunafa specials.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={whatsappUrl}>WhatsApp {site.phoneDisplay}</a>
+          <a class="btn btn-secondary" href={site.instagramUrl}>Instagram {site.instagramHandle}</a>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Contact details</h2>
+        <ul class="feature-list">
+          <li>Location: {site.location}</li>
+          <li>Phone / WhatsApp: {site.phoneDisplay}</li>
+          <li>Instagram: {site.instagramHandle}</li>
+          <li>Ordering: DM or WhatsApp</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container split">
+      <form class="panel form-grid" name="meltora-contact" method="post">
+        <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" /></div>
+        <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" /></div>
+        <div class="field field-full"><label for="message">Message</label><textarea id="message" name="message" autocomplete="off"></textarea></div>
+        <div class="field field-full"><a class="btn btn-primary" href={whatsappUrl}>Send on WhatsApp</a></div>
+      </form>
+      <div class="panel">
+        <p class="eyebrow">Service Area</p>
+        <h2>Dammaiguda, Hyderabad</h2>
+        <p>Exact map location can be added when a full address is provided. Orders are currently handled through DM and WhatsApp.</p>
+      </div>
+    </div>
+  </section>
+</Layout>
+

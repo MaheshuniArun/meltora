@@ -1,0 +1,17 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { gallery, site } from '../../data/site';
+---
+
+<Layout title="Meltora Treats Gallery | Dessert Boxes, Brownies & Kunafa" path="/gallery/">
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Gallery</p>
+      <h1>Instagram-style dessert moments.</h1>
+      <p class="lead">Brownie boxes, cake bowls, bento cakes, kunafa desserts, cookie tins, custom slabs, packaging, and celebration orders.</p>
+      <div class="gallery-grid">
+        {gallery.map((item) => <a class="gallery-item" href={site.instagramUrl}><img src={item.src} alt={item.alt} loading="lazy" width="700" height="700" /></a>)}
+      </div>
+    </div>
+  </section>
+</Layout>

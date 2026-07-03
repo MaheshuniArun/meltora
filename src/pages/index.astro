@@ -1,11 +1,133 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import { gallery, products, reviews, site, whatsappUrl } from '../data/site';
+const popular = products.slice(0, 4);
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Meltora Treats | Homemade Desserts in Dammaiguda, Hyderabad" path="/">
+  <section class="section hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Home Bakery · Dammaiguda, Hyderabad</p>
+        <h1>Homemade Treats That Melt in Your Mouth</h1>
+        <p class="lead">Freshly made brownies, cakes, cookies, kunafa treats, and dessert boxes crafted with love in Dammaiguda, Hyderabad.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={whatsappUrl}>Order on WhatsApp</a>
+          <a class="btn btn-secondary" href="/menu/">View Menu</a>
+        </div>
+        <div class="hero-meta">
+          <span class="pill">DM for orders</span>
+          <span class="pill">{site.phoneDisplay}</span>
+          <span class="pill">{site.instagramHandle}</span>
+        </div>
+      </div>
+      <figure class="hero-image">
+        <img src="/images/hero-dessert-box.png" alt="Premium Meltora Treats brownie and dessert box" width="1200" height="1500" fetchpriority="high" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Popular Treats</p>
+          <h2>Chocolate-rich, gift-ready favorites.</h2>
+        </div>
+        <p>Brownie boxes, kunafa desserts, cookie tins, and celebration treats made fresh for sweet cravings and special days.</p>
+      </div>
+      <div class="grid grid-4">
+        {popular.map((product) => (
+          <article class="card">
+            <div class="product-image"><img src={product.image} alt={product.name} loading="lazy" width="700" height="700" /></div>
+            <div class="card-body">
+              <span class="tag">{product.category}</span>
+              <h3>{product.name}</h3>
+              <p>{product.description}</p>
+              <strong class="price">{product.price}</strong>
+              <a class="btn btn-secondary" href={whatsappUrl}>Order</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">About Meltora</p>
+        <h2>Premium homemade desserts from Hyderabad.</h2>
+        <p class="lead">Meltora Treats is focused on desserts that feel rich, comforting, and celebration-ready. Every brownie box and dessert tub is made for the kind of sweetness that makes you close your eyes after the first bite.</p>
+      </div>
+      <div class="panel">
+        <ul class="feature-list">
+          <li>Homemade treats prepared fresh for orders.</li>
+          <li>Brownies, cakes, cookies, kunafa specials, and gifting boxes.</li>
+          <li>DM or WhatsApp-based ordering for Dammaiguda and nearby Hyderabad areas.</li>
+          <li>Designed for birthdays, celebrations, and sweet surprises.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Dessert Categories</p>
+          <h2>Pick your kind of sweet.</h2>
+        </div>
+        <a class="btn btn-secondary" href="/menu/">Explore Menu</a>
+      </div>
+      <div class="category-row">
+        <span>Brownies</span><span>Cakes</span><span>Bento Cakes</span><span>Cookies</span><span>Kunafa Specials</span><span>Dessert Boxes</span><span>Gifting Treats</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-band">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Gifting & Celebrations</p>
+        <h2>Planning a birthday or sweet surprise?</h2>
+      </div>
+      <div>
+        <p>Order premium homemade brownie boxes, cookie tins, custom brownie slabs, and kunafa treats for celebrations around Dammaiguda, Hyderabad.</p>
+        <a class="btn btn-primary" href={whatsappUrl}>Order on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Instagram Gallery</p>
+          <h2>Fresh from {site.instagramHandle}.</h2>
+        </div>
+        <a class="btn btn-secondary" href={site.instagramUrl}>Follow on Instagram</a>
+      </div>
+      <div class="gallery-grid">
+        {gallery.slice(0, 6).map((item) => <a class="gallery-item" href={site.instagramUrl}><img src={item.src} alt={item.alt} loading="lazy" width="700" height="700" /></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Reviews</p>
+          <h2>Sweet notes from customers.</h2>
+        </div>
+      </div>
+      <div class="grid grid-3">
+        {reviews.map((review) => (
+          <article class="card"><div class="card-body"><span class="tag">★★★★★</span><h3>{review.name}</h3><p>{review.text}</p></div></article>
+        ))}
+      </div>
+    </div>
+  </section>
 </Layout>
+

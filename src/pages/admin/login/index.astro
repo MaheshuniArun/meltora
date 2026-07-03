@@ -1,0 +1,58 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+
+<Layout title="Admin Login | Meltora Treats" description="Admin login for Meltora Treats dashboard." path="/admin/login/">
+  <section class="section admin-auth-section">
+    <div class="container admin-auth-grid">
+      <div>
+        <p class="eyebrow">Meltora Admin</p>
+        <h1>Manage orders, menu, and content.</h1>
+        <p class="lead">Sign in to review order requests, update featured treats, and keep the Meltora Treats website fresh.</p>
+        <div class="admin-note">
+          <strong>Demo login</strong>
+          <span>Email: admin@meltora.com</span>
+          <span>Password: meltora2026</span>
+        </div>
+      </div>
+      <form class="panel admin-login-form" data-admin-login>
+        <div>
+          <h2>Admin Login</h2>
+          <p>Use the demo credentials to open the dashboard.</p>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="username" spellcheck="false" required />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required />
+        </div>
+        <p class="form-message" data-login-message aria-live="polite"></p>
+        <button class="btn btn-primary" type="submit">Sign In</button>
+      </form>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const form = document.querySelector('[data-admin-login]');
+  const message = document.querySelector('[data-login-message]');
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const email = String(data.get('email') || '').trim().toLowerCase();
+    const password = String(data.get('password') || '');
+
+    if (email === 'admin@meltora.com' && password === 'meltora2026') {
+      localStorage.setItem('meltora_admin_session', 'active');
+      window.location.href = '/admin/';
+      return;
+    }
+
+    if (message) {
+      message.textContent = 'Invalid credentials. Use the demo email and password shown on this page.';
+    }
+  });
+</script>

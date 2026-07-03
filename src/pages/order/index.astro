@@ -1,0 +1,51 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { categories, site, whatsappUrl } from '../../data/site';
+---
+
+<Layout title="Order Meltora Treats | Dammaiguda, Hyderabad" path="/order/">
+  <section class="section">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Order</p>
+        <h1>Planning a birthday, celebration, or sweet surprise?</h1>
+        <p class="lead">Order homemade brownies, cakes, cookies, kunafa treats, dessert boxes, and gifting treats through WhatsApp or Instagram DM.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={whatsappUrl}>Order on WhatsApp</a>
+          <a class="btn btn-secondary" href={site.instagramUrl}>DM on Instagram</a>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>How to order</h2>
+        <div class="steps">
+          <div class="step"><p>Choose your dessert from the menu.</p></div>
+          <div class="step"><p>Click Order on WhatsApp or send an Instagram DM.</p></div>
+          <div class="step"><p>Share item name, quantity, date, and delivery or pickup details.</p></div>
+          <div class="step"><p>Confirm availability and payment.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Order Details</p>
+          <h2>Send a custom request.</h2>
+        </div>
+        <p>Form submission is prepared for static hosting. Use WhatsApp for the fastest confirmed order.</p>
+      </div>
+      <form class="panel form-grid" name="meltora-order" method="post">
+        <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" /></div>
+        <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" /></div>
+        <div class="field"><label for="category">Dessert category</label><select id="category" name="category" autocomplete="off">{categories.filter((category) => category !== 'All').map((category) => <option>{category}</option>)}</select></div>
+        <div class="field"><label for="product">Product name</label><input id="product" name="product" autocomplete="off" /></div>
+        <div class="field"><label for="quantity">Quantity</label><input id="quantity" name="quantity" inputmode="numeric" autocomplete="off" /></div>
+        <div class="field"><label for="date">Required date</label><input id="date" name="date" type="date" autocomplete="off" /></div>
+        <div class="field field-full"><label for="message">Message / custom request</label><textarea id="message" name="message" autocomplete="off"></textarea></div>
+        <div class="field field-full"><a class="btn btn-primary" href={whatsappUrl}>Continue on WhatsApp</a></div>
+      </form>
+    </div>
+  </section>
+</Layout>
+

@@ -1,0 +1,220 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { products, site, whatsappUrl } from '../../data/site';
+
+const orders = [
+  {
+    id: 'MT-1048',
+    item: 'Brownie Box',
+    customer: 'Instagram DM',
+    channel: 'Instagram',
+    due: 'Jul 3, 2026',
+    amount: '₹1,250',
+    payment: 'Unpaid',
+    status: 'Needs confirmation',
+    tone: 'warning',
+  },
+  {
+    id: 'MT-1049',
+    item: 'Pistachio Kunafa Tub',
+    customer: 'Aarohi R.',
+    channel: 'WhatsApp',
+    due: 'Jul 4, 2026',
+    amount: '₹850',
+    payment: 'Advance paid',
+    status: 'In prep',
+    tone: 'active',
+  },
+  {
+    id: 'MT-1050',
+    item: 'Custom Brownie Slab',
+    customer: 'Birthday order',
+    channel: 'WhatsApp',
+    due: 'Jul 6, 2026',
+    amount: '₹1,800',
+    payment: 'Pending balance',
+    status: 'Need message text',
+    tone: 'danger',
+  },
+  {
+    id: 'MT-1051',
+    item: 'Dubai Kunafa Bento Cake',
+    customer: 'Walk-in enquiry',
+    channel: 'Phone',
+    due: 'Jul 7, 2026',
+    amount: '₹1,100',
+    payment: 'Unpaid',
+    status: 'Quote sent',
+    tone: 'neutral',
+  },
+];
+
+const billings = [
+  { invoice: 'INV-261', customer: 'Aarohi R.', amount: '₹850', method: 'UPI', status: 'Paid', tone: 'paid' },
+  { invoice: 'INV-262', customer: 'Birthday order', amount: '₹900', method: 'UPI advance', status: 'Part paid', tone: 'warning' },
+  { invoice: 'INV-263', customer: 'Instagram DM', amount: '₹1,250', method: 'Not selected', status: 'Due', tone: 'danger' },
+];
+
+const orderStages = [
+  { label: 'New', value: 2 },
+  { label: 'Confirmed', value: 1 },
+  { label: 'In Prep', value: 1 },
+  { label: 'Ready', value: 0 },
+];
+
+const stats = [
+  { label: 'Today Revenue', value: '₹3.9K', detail: '₹2.1K collected', tone: 'success' },
+  { label: 'Open Orders', value: orders.length, detail: '3 require action', tone: 'warning' },
+  { label: 'Pending Billing', value: '₹2.1K', detail: '2 unpaid invoices', tone: 'danger' },
+  { label: 'Menu Items', value: products.length, detail: 'Static catalog', tone: 'neutral' },
+];
+---
+
+<Layout title="Admin Dashboard | Meltora Treats" description="Meltora Treats admin dashboard for orders, menu, gallery, and website content." path="/admin/">
+  <section class="section admin-dashboard" data-admin-dashboard hidden>
+    <div class="container">
+      <div class="admin-shell-head">
+        <div>
+          <p class="eyebrow">Admin Dashboard</p>
+          <h1>Meltora Operations</h1>
+          <p class="lead">Track order requests, billing status, and the menu items customers see before they place an order.</p>
+        </div>
+        <div class="admin-head-actions">
+          <a class="btn btn-primary" href={whatsappUrl}>Open WhatsApp</a>
+          <button class="btn btn-secondary" type="button" data-admin-logout>Sign Out</button>
+        </div>
+      </div>
+
+      <div class="admin-stat-grid">
+        {stats.map((stat) => (
+          <article class={`admin-stat admin-stat-${stat.tone}`}>
+            <div>
+              <span>{stat.label}</span>
+              <strong>{stat.value}</strong>
+            </div>
+            <small>{stat.detail}</small>
+          </article>
+        ))}
+      </div>
+
+      <div class="admin-command-grid">
+        <section class="admin-panel admin-orders-panel">
+          <div class="admin-panel-head">
+            <div>
+              <p class="eyebrow">Orders</p>
+              <h2>Order Tracker</h2>
+            </div>
+            <span class="admin-muted">Live workflow preview</span>
+          </div>
+          <div class="admin-stage-list" aria-label="Order stages">
+            {orderStages.map((stage) => (
+              <div class="admin-stage">
+                <span>{stage.label}</span>
+                <strong>{stage.value}</strong>
+              </div>
+            ))}
+          </div>
+          <div class="admin-table admin-order-table" role="table" aria-label="Order tracker">
+            <div class="admin-row admin-row-head" role="row">
+              <span role="columnheader">Order</span>
+              <span role="columnheader">Customer</span>
+              <span role="columnheader">Due</span>
+              <span role="columnheader">Billing</span>
+              <span role="columnheader">Status</span>
+            </div>
+            {orders.map((order) => (
+              <div class="admin-row" role="row">
+                <span role="cell">
+                  <strong>{order.id}</strong>
+                  <small>{order.item}</small>
+                </span>
+                <span role="cell">
+                  <strong>{order.customer}</strong>
+                  <small>{order.channel}</small>
+                </span>
+                <span role="cell">{order.due}</span>
+                <span role="cell">
+                  <strong>{order.amount}</strong>
+                  <small>{order.payment}</small>
+                </span>
+                <span role="cell"><mark class={`status-${order.tone}`}>{order.status}</mark></span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <aside class="admin-side-stack">
+          <section class="admin-panel">
+            <p class="eyebrow">Billing</p>
+            <h2>Collections</h2>
+            <div class="admin-billing-list">
+              {billings.map((bill) => (
+                <article class="admin-billing-item">
+                  <div>
+                    <strong>{bill.invoice}</strong>
+                    <span>{bill.customer}</span>
+                  </div>
+                  <div>
+                    <strong>{bill.amount}</strong>
+                    <mark class={`status-${bill.tone}`}>{bill.status}</mark>
+                  </div>
+                  <small>{bill.method}</small>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section class="admin-panel">
+            <p class="eyebrow">Quick Actions</p>
+            <h2>Workspace</h2>
+            <div class="admin-actions">
+              <a class="admin-action" href="/menu/"><strong>Menu</strong><span>Review customer catalog</span></a>
+              <a class="admin-action" href="/gallery/"><strong>Gallery</strong><span>Check product images</span></a>
+              <a class="admin-action" href={site.instagramUrl}><strong>Instagram</strong><span>Open social inbox</span></a>
+              <a class="admin-action" href="/order/"><strong>Order Page</strong><span>Test enquiry flow</span></a>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <section class="admin-panel">
+        <div class="admin-panel-head">
+          <div>
+            <p class="eyebrow">Products</p>
+            <h2>Menu Health</h2>
+          </div>
+          <span class="admin-muted">Visible customer items</span>
+        </div>
+        <div class="admin-product-grid">
+          {products.map((product) => (
+            <article class="admin-product">
+              <img src={product.image} alt={product.name} loading="lazy" width="180" height="180" />
+              <div>
+                <span class="tag">{product.category}</span>
+                <h3>{product.name}</h3>
+                <p>{product.price}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const dashboard = document.querySelector('[data-admin-dashboard]');
+  const logout = document.querySelector('[data-admin-logout]');
+  const hasSession = localStorage.getItem('meltora_admin_session') === 'active';
+
+  if (!hasSession) {
+    window.location.replace('/admin/login/');
+  } else if (dashboard) {
+    dashboard.removeAttribute('hidden');
+  }
+
+  logout?.addEventListener('click', () => {
+    localStorage.removeItem('meltora_admin_session');
+    window.location.href = '/admin/login/';
+  });
+</script>

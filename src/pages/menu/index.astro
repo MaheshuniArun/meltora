@@ -1,0 +1,31 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { categories, products, whatsappUrl } from '../../data/site';
+---
+
+<Layout title="Meltora Treats Menu | Brownies, Cakes, Cookies & Kunafa" path="/menu/">
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Menu</p>
+      <h1>Brownies, cakes, cookies, and kunafa treats.</h1>
+      <p class="lead">Browse homemade Meltora Treats categories and DM or WhatsApp to confirm availability, customisation, quantity, and price.</p>
+      <div class="category-row">
+        {categories.map((category) => <span>{category}</span>)}
+      </div>
+      <div class="grid grid-4">
+        {products.map((product) => (
+          <article class="card">
+            <div class="product-image"><img src={product.image} alt={product.name} loading="lazy" width="700" height="700" /></div>
+            <div class="card-body">
+              <span class="tag">{product.category}</span>
+              <h3>{product.name}</h3>
+              <p>{product.description}</p>
+              <strong class="price">{product.price}</strong>
+              <a class="btn btn-secondary" href={whatsappUrl}>Order this</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
